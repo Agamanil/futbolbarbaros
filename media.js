@@ -34,7 +34,7 @@ function safePhoto(value) {
 function renderGazette() {
   const root = $('dailyGazetteContent');
   if (!root) return;
-  if (!currentGazette || currentGazette.status !== 'published' || currentGazette.date !== todayKey()) {
+  if (!currentGazette || currentGazette.status !== 'published' || !currentGazette.payloadJson) {
     root.innerHTML = '<section class="card"><h3>📰 FUTBOLBARBAROS Gazetesi</h3><p class="match-meta">Günün bütün maçlarının sonuçları girildiğinde gazete otomatik yayımlanacak.</p></section>';
     return;
   }
